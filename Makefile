@@ -10,10 +10,14 @@ reup: down up
 # ==========
 # interaction tasks
 bash:
-	docker compose exec serena /bin/bash
+	docker compose exec ollama /bin/bash
 
-cert:
-	@sh bin/cert.sh
+gpt-oss:
+	docker compose exec ollama ollama run gpt-oss:20b
+
+gpt-oss-gguf:
+	docker compose exec ollama ollama run gpt-oss-gguf
+
 
 # ==========
 # docker compose aliases

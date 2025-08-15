@@ -1,6 +1,5 @@
-# serena
-repository for serena mcp server
-
+# ollama
+repository for ollama server using docker compose
 
 ## start up
 
@@ -9,8 +8,6 @@ make
 ```
 
 or `make up`
-
-after startup, `projects`, `serena_home` directories may be created.
 
 
 ## terminate

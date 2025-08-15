@@ -1,14 +1,30 @@
 services:
-  serena:
-    image: ghcr.io/oraios/serena:latest
-    container_name: serena-mcp-server
-    volumes:
-      - ./serena_home:/root/.serena
-      - ./projects:/workspaces/serena/.serena
-    command: >
-      uv run serena start-mcp-server --transport sse --port 9121
-    tty: false
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    pull_policy: always
     restart: unless-stopped
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+      - OLLAMA_MAX_LOADED=1
+      - OLLAMA_NUM_PARALLEL=1
+      # - CUDA_VISIBLE_DEVICES=1
+      - OLLAMA_SCHED_SPREAD=1
+      - OLLAMA_NUM_THREADS=8
+      # - OLLAMA_FLASH_ATTENTION=1  # for pascal generation
+      - OLLAMA_FLASH_ATTENTION=0
+      - OLLAMA_KV_CACHE_TYPE=q4_0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, utility, compute, video]
     ports:
-      - "9121:9121"
+      - "11434:11434"
+    volumes:
+      - ./data/ollama:/root/.ollama
+      - ./data/models:/models
+      - ./Modelfile:/models/Modelfile
 
