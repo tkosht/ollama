@@ -1,2 +1,2 @@
-docker exec -it ollama ollama create gpt-oss-gguf -f /models/Modelfile
+docker exec -it ollama ollama create gpt-oss-custom -f /models/Modelfile
 

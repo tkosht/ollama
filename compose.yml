@@ -8,12 +8,16 @@ services:
       - OLLAMA_KEEP_ALIVE=24h
       - OLLAMA_MAX_LOADED=1
       - OLLAMA_NUM_PARALLEL=1
-      # - CUDA_VISIBLE_DEVICES=1
-      - OLLAMA_SCHED_SPREAD=1
-      - OLLAMA_NUM_THREADS=8
+      # - OLLAMA_SCHED_SPREAD=0
+      # - OLLAMA_FLASH_ATTENTION=0
+      # - OLLAMA_KV_CACHE_TYPE=q4_0
+      # - OLLAMA_NUM_THREADS=8
       # - OLLAMA_FLASH_ATTENTION=1  # for pascal generation
-      - OLLAMA_FLASH_ATTENTION=0
-      - OLLAMA_KV_CACHE_TYPE=q4_0
+      - OLLAMA_DEBUG=1
+    # shm_size, ulimits は極力不要ならもとに戻す (複雑性をなくすため)
+    shm_size: 2g                    # ★ mmap事故の予防
+    ulimits:
+      memlock: -1                   # ★ 同上
     deploy:
       resources:
         reservations:

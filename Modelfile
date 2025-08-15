@@ -1,9 +1,12 @@
-FROM /models/gpt-oss-20b-Q4_K_M.gguf
+FROM gpt-oss:20b
+# FROM /models/gpt-oss-20b-mxfp4.gguf
 
 # （必要に応じて）
 # SYSTEM あなたは有能なアシスタントです。
 # TEMPLATE {{ .System }}\n\nユーザ: {{ .Prompt }}\n\nアシスタント:
 # PARAMETER num_ctx 8192
 PARAMETER num_ctx 4096
+PARAMETER num_batch 128
+# PARAMETER num_gpu 0
 # ADAPTER /models/your-adapter.gguf
 

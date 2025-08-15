@@ -15,8 +15,8 @@ bash:
 gpt-oss:
 	docker compose exec ollama ollama run gpt-oss:20b
 
-gpt-oss-gguf:
-	docker compose exec ollama ollama run gpt-oss-gguf
+gpt-oss-custom:
+	docker compose exec ollama ollama run gpt-oss-custom
 
 
 # ==========
