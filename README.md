@@ -23,3 +23,17 @@ make down
 make clean
 ```
 
+## using gemma4
+
+### on codex
+
+```bash
+make codex
+```
+
+### on claude
+
+```bash
+make claude
+```
+
