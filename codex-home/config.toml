@@ -1,0 +1,20 @@
+model = "gemma4"
+model_provider = "ollama-docker"
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+oss_provider = "ollama"
+service_tier = "fast"
+
+[model_providers.ollama-docker]
+name = "Ollama Docker"
+base_url = "http://ollama:11434/v1"
+# wire_api = "responses"   # 省略可。未指定でも responses
+# requires_openai_auth = false  # 省略可。デフォルト false
+
+[profiles.ollama-docker]
+model = "gemma4"
+model_provider = "ollama-docker"
+
+[projects."/workspace"]
+trust_level = "trusted"
+

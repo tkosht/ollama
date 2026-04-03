@@ -1,1 +1,9 @@
 data
+log
+
+codex-home/*
+!codex-home/config.toml
+!codex-home/skills
+
+claude-home/*
+

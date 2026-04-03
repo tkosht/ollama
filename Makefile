@@ -19,6 +19,12 @@ gpt-oss-custom:
 	docker compose exec ollama ollama run gpt-oss-custom
 
 
+codex:
+	@docker compose exec codex codex
+
+claude:
+	@docker compose exec claude claude
+
 # ==========
 # docker compose aliases
 up:
@@ -42,4 +48,7 @@ clean-containers:
 
 clean-cert:
 	rm -rf .certs
+
+clean-codex:
+	ls -d codex-home/* | grep -Ev '.toml|skills' | xargs -r rm -rf
 

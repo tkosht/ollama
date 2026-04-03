@@ -2,8 +2,6 @@ services:
   ollama:
     image: ollama/ollama:latest
     container_name: ollama
-    pull_policy: always
-    restart: unless-stopped
     environment:
       - OLLAMA_KEEP_ALIVE=24h
       - OLLAMA_MAX_LOADED=1
@@ -31,4 +29,58 @@ services:
       - ./data/ollama:/root/.ollama
       - ./data/models:/models
       - ./Modelfile:/models/Modelfile
+
+  codex:
+    build:
+      context: .
+      dockerfile: Dockerfile.codex
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    environment:
+      HOME: /home/devuser
+      CODEX_HOME: /home/devuser/.codex
+      CODEX_OSS_BASE_URL: http://ollama:11434/v1
+    volumes:
+      - ./:/workspace
+      - ./codex-home:/home/devuser/.codex
+    depends_on:
+      - ollama
+
+  claude:
+    build:
+      context: .
+      dockerfile: Dockerfile.claude
+      args:
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
+        USERNAME: devuser
+        GROUPNAME: devgroup
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    depends_on:
+      - ollama
+    environment:
+      HOME: /home/devuser
+      PATH: /home/devuser/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      CLAUDE_CONFIG_DIR: /home/devuser/.claude
+
+      # Ollama の Anthropic-compatible API に向ける
+      ANTHROPIC_AUTH_TOKEN: ollama
+      ANTHROPIC_BASE_URL: http://ollama:11434
+      ANTHROPIC_MODEL: gemma4
+      # ANTHROPIC_API_KEY: ""
+
+      ENABLE_CLAUDEAI_MCP_SERVERS: "false"
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+      CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL: "1"
+      CLAUDE_CODE_AUTO_CONNECT_IDE: "false"
+      CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1"
+      CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1"
+
+    volumes:
+      - ./:/workspace
+      - ./claude-home:/home/devuser/.claude
 

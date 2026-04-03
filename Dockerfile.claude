@@ -1,0 +1,37 @@
+FROM debian:bookworm-slim
+
+ARG UID=1000
+ARG GID=1000
+ARG USERNAME=devuser
+ARG GROUPNAME=devgroup
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+       bash \
+       ca-certificates \
+       curl \
+       git \
+       ripgrep \
+       fzf \
+       zsh \
+       procps \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd -g "${GID}" "${GROUPNAME}" \
+    && useradd -m -u "${UID}" -g "${GID}" -s /bin/bash "${USERNAME}"
+
+USER ${USERNAME}
+ENV HOME=/home/${USERNAME}
+ENV PATH=${HOME}/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ENV CLAUDE_CONFIG_DIR=${HOME}/.claude
+
+WORKDIR /tmp
+RUN mkdir -p "${HOME}/.local/bin" "${CLAUDE_CONFIG_DIR}" \
+    && curl -fsSL https://claude.ai/install.sh | bash
+
+USER root
+RUN ln -sf /home/${USERNAME}/.local/bin/claude /usr/local/bin/claude
+
+USER ${USERNAME}
+WORKDIR /workspace
+CMD ["bash"]
+
