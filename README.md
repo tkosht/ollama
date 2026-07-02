@@ -31,9 +31,13 @@ make clean
 make codex
 ```
 
+`codex-home/config.toml` is tracked so the Codex container can point at the
+local Ollama provider. Runtime Codex state, including `codex-home/skills`, is
+left untracked and should be recreated by the Codex CLI inside the mounted
+`CODEX_HOME`.
+
 ### on claude
 
 ```bash
 make claude
 ```
-
