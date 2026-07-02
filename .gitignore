@@ -3,7 +3,7 @@ log
 
 codex-home/*
 !codex-home/config.toml
-!codex-home/skills
+# Codex runtime skills and system assets are generated under CODEX_HOME.
+# Keep them local to the mounted codex-home directory instead of tracking them.
 
 claude-home/*
-
